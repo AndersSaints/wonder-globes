@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/wonder-globes/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wonder Globes</title>
+  <meta name="description" content="The famous places of the world, in snow globes.">
+  <meta name="theme-color" content="#0A1536">
+
+  <!-- What a chat shows under an invitation. It needs the full address, so SITE is given when the page is built. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wonder Globes">
+  <meta property="og:description" content="The famous places of the world, in snow globes.">
+  <meta property="og:image" content="https://anderssaints.github.io/wonder-globes/link.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Wonder Globes">
+  <link rel="apple-touch-icon" href="icons/touch.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body { margin: 0; background: #0A1536 }
+    #open { position: fixed; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 5vh;
+      background: radial-gradient(circle at 50% 42%, #2C55B4, #0A1536 85%); transition: opacity .45s .2s }
+    /* The picture goes before the background, or the game would show through it. */
+    #open * { transition: opacity .2s }
+    #open.gone, #open.gone * { opacity: 0 }
+    #open img { width: min(76vw, 52vh); animation: rise 5s ease-in-out infinite }
+    #open i { width: 120px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #F4C86C00, #F4C86C, #F4C86C00) 0/60px 3px repeat-x #F4C86C30; animation: wait 1.4s linear infinite }
+    @keyframes rise { 50% { transform: translateY(-1.2vh) } }
+    @keyframes wait { to { background-position: 120px 0 } }
+    @media (prefers-reduced-motion) { #open * { animation: none } }
+  </style>
+</head>
+<body>
+  <div id="open"><img src="open.webp" alt="Wonder Globes" width="800" height="800" style="height:auto"><i></i></div>
+  <script>
+    addEventListener('flutter-first-frame', () => {
+      const open = document.getElementById('open');
+      open.className = 'gone';
+      open.style.pointerEvents = 'none';
+      setTimeout(() => open.remove(), 700);
+      // The sound engine is a big download, so the first page goes before it.
+      document.body.append(Object.assign(document.createElement('script'), {src: 'assets/packages/flutter_soloud/web/init_soloud.js'}));
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

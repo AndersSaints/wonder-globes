@@ -2,6 +2,31 @@
 <html>
 <head>
   <base href="/wonder-globes/">
+  <script>
+    // This game moved from anderssaints.github.io to www.creativemindplay.com in December 2026. The same block is in both start pages.
+    // A browser keeps progress for one address, so the old page sends it along behind the #, which no server sees.
+    // An icon on the Home Screen of an iPhone stays at the old page: iOS keeps its progress apart, so it could not be sent.
+    (() => {
+      const old = 'https://anderssaints.github.io', mine = ([key]) => key.startsWith('wonderglobes.');
+      if (location.origin === old) {
+        if (navigator.standalone) return;
+        let kept = [];
+        try { kept = Object.entries(localStorage).filter(mine); } catch { /* This browser saves nothing. */ }
+        return location.replace('https://www.creativemindplay.com/wonderglobes/' + location.search + (kept.length ? '#moved=' + encodeURIComponent(JSON.stringify(kept)) : ''));
+      }
+      if (!location.hash.startsWith('#moved=')) return;
+      try {
+        const kept = JSON.parse(decodeURIComponent(location.hash.slice(7))).filter(mine);
+        const sure = document.referrer.startsWith(old + '/') && kept.every(([key, value]) => (localStorage.getItem(key) ?? value) === value);
+        // Once per browser: an old link must not take the player back to an old score.
+        if (kept.length && !localStorage.getItem('moved.wonderglobes') && (sure || confirm('Use your progress from the old address of this game?\n\nUsar o seu progresso do endereço antigo deste jogo?'))) {
+          for (const [key, value] of kept) localStorage.setItem(key, value);
+          localStorage.setItem('moved.wonderglobes', '1');
+        }
+      } catch { /* The link was cut off, or this browser saves nothing. */ }
+      history.replaceState(null, '', location.pathname + location.search);
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wonder Globes</title>
